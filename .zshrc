@@ -14,7 +14,9 @@ unset zcompdump
 # Auto-expand things such as "!!"
 bindkey ' ' magic-space
 
+export PATH="$HOME/.local/bin:$PATH"
 eval "$(mise activate zsh)"
+
 source <(usage g completion-init zsh)
 
 eval "$(zoxide init zsh)"
@@ -26,5 +28,3 @@ if [[ "$(uname)" == "Darwin" ]] && command -v brew >/dev/null 2>&1; then
     [[ -r "$brew_prefix/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]] && source "$brew_prefix/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
     [[ -r "$brew_prefix/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] && source "$brew_prefix/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 fi
-
-export PATH="$HOME/.local/bin:$PATH"

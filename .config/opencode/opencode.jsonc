@@ -1110,6 +1110,16 @@
           "action": "subagent",
           "resource": "documenter",
           "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "printf *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "rg *",
+          "effect": "allow"
         }
       ]
     },
@@ -1984,6 +1994,16 @@
         {
           "action": "subagent",
           "resource": "documenter",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "printf *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "rg *",
           "effect": "allow"
         }
       ]
