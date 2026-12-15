@@ -1,0 +1,136 @@
+{
+  "$schema": "https://unpkg.com/oh-my-opencode-slim@latest/oh-my-opencode-slim.schema.json",
+  "preset": "copilot-go",
+  "presets": {
+    "copilot-go": {
+      "marketplace": {
+        "agents": [
+          "capybearista/arbiter",
+          "alvin/documenter",
+          "alvin/debugger",
+          "alvin/validator",
+          "alvin/fast-generic"
+        ]
+      },
+      "orchestrator": {
+        "model": "github-copilot/gpt-6.2-sol",
+        "variant": "medium",
+        "skills": [
+          "*"
+        ]
+      },
+      "oracle": {
+        "model": "github-copilot/gpt-6.3-astra",
+        "variant": "medium",
+        "skills": [
+          "simplify"
+        ]
+      },
+      "explorer": {
+        "model": "opencode-go/glm-5.3-flash",
+        "variant": "low",
+        "skills": []
+      },
+      "designer": {
+        "model": "github-copilot/gemini-4-hydrogen",
+        "variant": "medium",
+        "skills": []
+      },
+      "fixer": {
+        "model": "opencode-go/glm-5.3-flash",
+        "variant": "high",
+        "skills": []
+      },
+      "arbiter": {
+        "model": "github-copilot/claude-sonnet-5.5",
+        "variant": "high",
+        "skills": []
+      },
+      "documenter": {
+        "model": "opencode-go/glm-5.3-flash",
+        "variant": "high",
+        "skills": []
+      },
+      "debugger": {
+        "model": "github-copilot/gpt-6.2-sol",
+        "variant": "medium",
+        "skills": []
+      },
+      "validator": {
+        "model": "opencode-go/glm-5.3-flash",
+        "variant": "low",
+        "skills": []
+      },
+      "fast-generic": {
+        "model": "github-copilot/gpt-6-luna",
+        "variant": "low",
+        "skills": []
+      }
+    },
+    "opencode-go": {
+      "marketplace": {
+        "agents": [
+          "capybearista/arbiter",
+          "alvin/documenter",
+          "alvin/debugger",
+          "alvin/validator",
+          "alvin/fast-generic"
+        ]
+      },
+      "orchestrator": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "variant": "high",
+        "skills": [
+          "*"
+        ]
+      },
+      "oracle": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "variant": "max",
+        "skills": [
+          "simplify"
+        ]
+      },
+      "explorer": {
+        "model": "opencode-go/glm-5.3-flash",
+        "variant": "low",
+        "skills": []
+      },
+      "designer": {
+        "model": "opencode-go/glm-5.3-flash",
+        "variant": "high",
+        "skills": []
+      },
+      "fixer": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "variant": "high",
+        "skills": []
+      },
+      "arbiter": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "variant": "high",
+        "skills": []
+      },
+      "documenter": {
+        "model": "opencode-go/glm-5.3-flash",
+        "variant": "high",
+        "skills": []
+      },
+      "debugger": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "variant": "high",
+        "skills": []
+      },
+      "validator": {
+        "model": "opencode-go/hy4-flash",
+        "variant": "none",
+        "skills": []
+      },
+      "fast-generic": {
+        "model": "opencode-go/hy4-flash",
+        "variant": "none",
+        "skills": []
+      }
+    }
+  }
+}

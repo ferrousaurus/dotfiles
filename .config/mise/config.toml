@@ -49,6 +49,8 @@ lazygit = "0.66"
 neovim = "0.12"
 node = "26"
 nub = "0.10"
+#opencode = { depends = ["nub"], version = "2.2", postinstall = "cd $HOME/.config/opencode && nub ci" }
+pnpm = "12"
 ripgrep = "0.10" # grep replacement
 rust = "1"
 sops = "3.13"
