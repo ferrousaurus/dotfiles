@@ -65,5 +65,5 @@ lazydocker = { depends = ["docker-cli"], version = "0.25" }
 "dotnet:csharp-ls" = "0.28"
 
 "npm:@opencode/cli" = { depends = ["nub"], version = "2.5", allow_builds = ["@opencode/cli"], postinstall = "cd $HOME/.config/opencode && nub ci" }
-"npm:oxlint" = { depends = ["nub"], version = "1.92", postinstall = "cd $HOME/.config/oxlint && nub ci" }
+"npm:oxlint" = { depends = ["nub"], version = "1.92", postinstall = "cd $HOME/.config/oxlint && nub install" }
 "npm:skills" = { version = "1.7.2", postinstall = "cd $HOME/.dotfiles/.agents && skills experimental_install" }
