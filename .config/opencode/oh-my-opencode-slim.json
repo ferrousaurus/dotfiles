@@ -1,8 +1,8 @@
 {
   "$schema": "https://unpkg.com/oh-my-opencode-slim@latest/oh-my-opencode-slim.schema.json",
-  "preset": "copilot-go",
+  "preset": "oxidized",
   "presets": {
-    "copilot-go": {
+    "oxidized": {
       "marketplace": {
         "agents": [
           "capybearista/arbiter",
@@ -13,7 +13,7 @@
         ]
       },
       "orchestrator": {
-        "model": "github-copilot/gpt-6.2-sol",
+        "model": "github-copilot/gpt-6.1-sol",
         "variant": "medium",
         "skills": [
           "*"
@@ -27,7 +27,7 @@
         ]
       },
       "explorer": {
-        "model": "opencode-go/glm-5.3-flash",
+        "model": "opencode-go/deepseek-v4.1-flash",
         "variant": "low",
         "skills": []
       },
@@ -37,32 +37,97 @@
         "skills": []
       },
       "fixer": {
-        "model": "opencode-go/glm-5.3-flash",
+        "model": "opencode-go/deepseek-v4.1-flash",
         "variant": "high",
         "skills": []
       },
       "arbiter": {
-        "model": "github-copilot/claude-sonnet-5.5",
-        "variant": "high",
+        "model": "opencode-go/glm-5.3",
+        "variant": "medium",
         "skills": []
       },
       "documenter": {
-        "model": "opencode-go/glm-5.3-flash",
+        "model": "github-copilot/gemini-4-hydrogen",
         "variant": "high",
         "skills": []
       },
       "debugger": {
-        "model": "github-copilot/gpt-6.2-sol",
-        "variant": "medium",
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "variant": "high",
         "skills": []
       },
       "validator": {
-        "model": "opencode-go/glm-5.3-flash",
+        "model": "opencode-go/deepseek-v4.1-flash",
         "variant": "low",
         "skills": []
       },
       "fast-generic": {
-        "model": "github-copilot/gpt-6-luna",
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "variant": "low",
+        "skills": []
+      }
+    },
+    "openai": {
+      "marketplace": {
+        "agents": [
+          "capybearista/arbiter",
+          "alvin/documenter",
+          "alvin/debugger",
+          "alvin/validator",
+          "alvin/fast-generic"
+        ]
+      },
+      "orchestrator": {
+        "model": "openai/gpt-6.1-sol",
+        "variant": "medium",
+        "skills": [
+          "*"
+        ]
+      },
+      "oracle": {
+        "model": "openai/gpt-6.3-astra",
+        "variant": "medium",
+        "skills": [
+          "simplify"
+        ]
+      },
+      "explorer": {
+        "model": "openai/gpt-6-luna",
+        "variant": "low",
+        "skills": []
+      },
+      "designer": {
+        "model": "openai/gpt-6.1-sol",
+        "variant": "medium",
+        "skills": []
+      },
+      "fixer": {
+        "model": "openai/gpt-6.1-sol",
+        "variant": "high",
+        "skills": []
+      },
+      "arbiter": {
+        "model": "openai/gpt-6.3-astra",
+        "variant": "high",
+        "skills": []
+      },
+      "documenter": {
+        "model": "openai/gpt-6-luna",
+        "variant": "high",
+        "skills": []
+      },
+      "debugger": {
+        "model": "openai/gpt-6.1-sol",
+        "variant": "medium",
+        "skills": []
+      },
+      "validator": {
+        "model": "openai/gpt-6-luna",
+        "variant": "low",
+        "skills": []
+      },
+      "fast-generic": {
+        "model": "openai/gpt-6-luna",
         "variant": "low",
         "skills": []
       }

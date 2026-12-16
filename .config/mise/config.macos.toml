@@ -51,7 +51,9 @@ run = "killall Dock || true"
 login_shell = "/bin/zsh"
 
 [tools]
+aspire = "17.0"
 colima = { depends = ["aqua:docker/cli", "github:docker/compose"], version = "latest" } # Docker-compatible Container VM
+ripgrep = "0.10" # grep replacement
 
 [shell_alias]
 brew86 = "arch -x86_64 /usr/local/bin/brew"
