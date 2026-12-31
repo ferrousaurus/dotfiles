@@ -10,17 +10,10 @@ prefer_offline = true
 credential_command = 'gh auth token --hostname "$MISE_CREDENTIAL_HOST"'
 
 [settings.npm]
-package_manager = "aube"
+package_manager = "pnpm"
 
 [env]
 _.file = { path = "~/.config/mise/.secrets.toml", redact = true }
-
-OPENCODE_EXPERIMENTAL_OXFMT = true
-OPENCODE_EXPERIMENTAL_DISABLE_COPY_ON_SELECT = true
-OPENCODE_EXPERIMENTAL_SCOUT = true
-
-[bootstrap.repos]
-#"~/.dotfiles" = { url = "git@github.com:ferrousaurus/dotfiles.git", ref = "main" }
 
 [dotfiles]
 "~/.agents/skills/*" = {}
@@ -31,31 +24,14 @@ OPENCODE_EXPERIMENTAL_SCOUT = true
 "~/.config/opencode" = {}
 "~/.config/oxlint" = {}
 
-"~/.config/starship.toml" = {}
-
 [tools]
-age = "1.3"
-atuin = "18.24"
-aube = "2.10"
-bottom = "0.15" # Process TUI
-bun = "1.4"
 docker-cli = "29.9"
 dotnet = "11"
 "dotnet[runtime=aspnetcore]" = ["10", "8"]
-fzf = "0.75"
 github-cli = "2.103"
-lazygit = "0.66"
-neovim = "0.12"
-node = "26"
-nub = "0.10"
-#opencode = { depends = ["nub"], version = "2.5", postinstall = "cd $HOME/.config/opencode && nub ci" }
+neovim = "0.13"
 pnpm = "12"
-rust = "1"
-sops = "3.13"
-starship = "1.27"
 usage = "7.3"
-yq = "4.54"
-zoxide = "0.10" # cd replacement
 
 docker-compose = { depends = ["docker-cli"], version = "5.7" }
 lazydocker = { depends = ["docker-cli"], version = "0.25" }
@@ -64,6 +40,6 @@ lazydocker = { depends = ["docker-cli"], version = "0.25" }
 
 "dotnet:csharp-ls" = "0.28"
 
-"npm:@opencode/cli" = { depends = ["nub"], version = "2.5", allow_builds = ["@opencode/cli"], postinstall = "cd $HOME/.config/opencode && nub ci" }
+"npm:@opencode/cli" = { depends = ["nub"], version = "2.7", allow_builds = ["@opencode/cli"], postinstall = "cd $HOME/.config/opencode && nub ci" }
 "npm:oxlint" = { depends = ["nub"], version = "1.92", postinstall = "cd $HOME/.config/oxlint && nub install" }
 "npm:skills" = { version = "1.7.2", postinstall = "cd $HOME/.dotfiles/.agents && skills experimental_install" }

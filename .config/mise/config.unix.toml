@@ -1,49 +1,17 @@
-[env]
-
-[tasks."merge-config:zed"]
-run = '''#!/usr/bin/env zsh
-# Merge Zed configs
-[ -f ~/.dotfiles/.config/zed/settings.local.json ] || echo "{}" > ~/.dotfiles/.config/zed/settings.local.json
-jq -s '.[0] * .[1]' ~/.dotfiles/.config/zed/settings.git.json ~/.dotfiles/.config/zed/settings.local.json > ~/.dotfiles/.config/zed/settings.json
-'''
-
-[tasks."refresh:zsh-completions"]
-run = '''#!/usr/bin/env zsh
-# Regenerate the completion dump outside interactive shell startup.
-umask 077
-
-zcompdump="${ZDOTDIR:-$HOME}/.zcompdump-${ZSH_VERSION}"
-
-autoload -Uz compinit
-compinit -d "$zcompdump"
-'''
-
-[bootstrap.hooks.pre-dotfiles]
-run = ["mise run merge-config:zed", "mise run refresh:zsh-completions"]
-
-[[watch_files]]
-patterns = ["~/.dotfiles/.config/zed/settings.local.json", "~/.dotfiles/.config/zed/settings.json"]
-run = "mise run merge-config:zed"
+[bootstrap.user]
+login_shell = "/bin/zsh"
 
 [dotfiles]
-"~/.config/zed" = {}
-
 "~/.zshrc" = {}
 
+"~/.config/starship.toml" = {}
+
 [tools]
-docker-cli = { version = "29.9", postinstall = '''#!/usr/bin/env zsh
-# Configure Docker CLI plugins
-f="$HOME/.docker/config.json"
-mkdir -p "$HOME/.docker"
-test -f "$f" || echo '{}' > "$f"
-platform="$(uname)"
-mise_compose="$(mise which docker-compose 2>/dev/null || true)"
-mise_compose_dir=""
-if [ -n "$mise_compose" ] && [ -x "$mise_compose" ]; then
-  mise_compose_dir="$(dirname "$mise_compose")"
-fi
-jq -M --arg home "$HOME" --arg platform "$platform" --arg mise_compose_dir "$mise_compose_dir" '(.cliPluginsExtraDirs // []) as $existing | .cliPluginsExtraDirs = ($existing + ([ (if $platform == "Darwin" then "/opt/homebrew/lib/docker/cli-plugins" else empty end), ($home + "/.docker/cli-plugins"), (if $mise_compose_dir != "" then $mise_compose_dir else empty end) ] - $existing)) | if $platform == "Darwin" then .credsStore = (.credsStore // "osxkeychain") | .currentContext = (.currentContext // "colima") else . end' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
-''' }
+atuin = "18.24"
+lazygit = "0.66"
+ripgrep = "0.10" # grep replacement
+starship = "1.27"
+zoxide = "0.10" # cd replacement
 
 [shell_alias]
 cd = "z"

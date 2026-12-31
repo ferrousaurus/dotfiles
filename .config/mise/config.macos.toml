@@ -47,13 +47,50 @@ three_finger_drag = false
 [bootstrap.hooks.post-defaults]
 run = "killall Dock || true"
 
-[bootstrap.user]
-login_shell = "/bin/zsh"
+[tasks."merge-config:zed"]
+run = '''#!/usr/bin/env zsh
+# Merge Zed configs
+[ -f ~/.dotfiles/.config/zed/settings.local.json ] || echo "{}" > ~/.dotfiles/.config/zed/settings.local.json
+jq -s '.[0] * .[1]' ~/.dotfiles/.config/zed/settings.git.json ~/.dotfiles/.config/zed/settings.local.json > ~/.dotfiles/.config/zed/settings.json
+'''
+
+[tasks."refresh:zsh-completions"]
+run = '''#!/usr/bin/env zsh
+# Regenerate the completion dump outside interactive shell startup.
+umask 077
+
+zcompdump="${ZDOTDIR:-$HOME}/.zcompdump-${ZSH_VERSION}"
+
+autoload -Uz compinit
+compinit -d "$zcompdump"
+'''
+
+[bootstrap.hooks.pre-dotfiles]
+run = ["mise run merge-config:zed", "mise run refresh:zsh-completions"]
+
+[[watch_files]]
+patterns = ["~/.dotfiles/.config/zed/settings.local.json", "~/.dotfiles/.config/zed/settings.json"]
+run = "mise run merge-config:zed"
+
+[dotfiles]
+"~/.config/zed" = {}
 
 [tools]
 aspire = "17.0"
 colima = { depends = ["aqua:docker/cli", "github:docker/compose"], version = "latest" } # Docker-compatible Container VM
-ripgrep = "0.10" # grep replacement
+docker-cli = { version = "29.9", postinstall = '''#!/usr/bin/env zsh
+# Configure Docker CLI plugins
+f="$HOME/.docker/config.json"
+mkdir -p "$HOME/.docker"
+test -f "$f" || echo '{}' > "$f"
+platform="$(uname)"
+mise_compose="$(mise which docker-compose 2>/dev/null || true)"
+mise_compose_dir=""
+if [ -n "$mise_compose" ] && [ -x "$mise_compose" ]; then
+  mise_compose_dir="$(dirname "$mise_compose")"
+fi
+jq -M --arg home "$HOME" --arg platform "$platform" --arg mise_compose_dir "$mise_compose_dir" '(.cliPluginsExtraDirs // []) as $existing | .cliPluginsExtraDirs = ($existing + ([ (if $platform == "Darwin" then "/opt/homebrew/lib/docker/cli-plugins" else empty end), ($home + "/.docker/cli-plugins"), (if $mise_compose_dir != "" then $mise_compose_dir else empty end) ] - $existing)) | if $platform == "Darwin" then .credsStore = (.credsStore // "osxkeychain") | .currentContext = (.currentContext // "colima") else . end' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+''' }
 
 [shell_alias]
 brew86 = "arch -x86_64 /usr/local/bin/brew"
